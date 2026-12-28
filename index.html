@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#fbfcf8">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<title>Demo de consultorio: Letra Chica | JATC.DEV</title>
+<meta name="description" content="Página de demostración de JATC.DEV. Letra Chica es un consultorio de optometría inventado.">
+<style>
+@font-face{font-family:Atkinson;src:url(fonts/atkinson.woff2) format('woff2');font-weight:400 800;font-display:swap}
+.jd{background:#1f2228;color:#e8eaee;font-size:15px;line-height:1.3;position:relative;z-index:5}
+.jd>div{width:min(1240px,100% - 32px);margin:auto;display:flex;flex-wrap:wrap;align-items:center;gap:0 22px;min-height:48px}
+.jd p{margin:0 auto 0 0;padding:8px 0}.jd a{color:inherit;display:inline-flex;align-items:center;min-height:44px;font-weight:700;text-underline-offset:4px}
+@media(max-width:640px){.jd a+a{display:none}.jd>div{flex-wrap:nowrap}}
+.jf{background:#1f2228;color:#e8eaee;padding:clamp(40px,6vw,72px) 0;font-size:17px;line-height:1.5}
+.jf>div{width:min(1240px,100% - 32px);margin:auto;display:grid;gap:26px 60px}
+.jf h2{all:unset;display:block;font-size:26px;font-weight:700;line-height:1.2;margin-bottom:10px}.jf p{margin:0 0 10px;max-width:58ch}
+.jf a.c{display:inline-flex;align-items:center;min-height:52px;padding:0 74px 0 22px;margin-top:8px;background:#e8eaee;color:#1f2228;font-weight:700;text-decoration:none;clip-path:polygon(0 0,100% 0,calc(100% - 65px) 100%,0 100%)}
+.jf a.c:focus-visible{text-decoration:underline;outline:0}.jf li{margin:0 0 6px}.jf ul{margin:0;padding:0 0 0 20px}
+@media(min-width:820px){.jf>div{grid-template-columns:1fr}}
+
+:root{color-scheme:light;--ink:#0e1a17;--rojo:#ff6a5c;--verde:#4cc283;--pap:#fbfcf8}
+*{box-sizing:border-box;min-width:0}html{scroll-behavior:smooth}
+body{margin:0;background:var(--pap);color:var(--ink);font:18px/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.025em;text-wrap:balance}
+.w{width:min(1180px,100% - 40px);margin:auto}button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:4px solid var(--ink);outline-offset:4px}
+.cab{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:18px 0}.cab b{font-size:22px;letter-spacing:-.02em}.cab a{color:inherit;font-weight:700;min-height:44px;display:flex;align-items:center;text-underline-offset:5px}
+/* la prueba rojo y verde de los optómetras es la portada */
+.duo{display:grid;grid-template-columns:1fr 1fr;height:clamp(330px,88vw,600px);overflow:hidden;position:relative;background:linear-gradient(90deg,var(--rojo) 50%,var(--verde) 50%)}
+.cart{position:absolute;inset:0;display:grid;align-content:center;justify-items:center;font-weight:800;line-height:1.08;filter:blur(var(--bl,9px));transition:filter .45s;user-select:none}
+.cart span{letter-spacing:.24em;margin-right:-.24em}.cart :nth-child(1){font-size:min(33vw,232px)}.cart :nth-child(2){font-size:min(17.5vw,124px)}.cart :nth-child(3){font-size:min(9vw,62px)}.cart :nth-child(4){font-size:min(4.6vw,30px)}
+.preg{display:grid;gap:22px 60px;padding:34px 20px clamp(56px,8vw,96px)}h1{font-size:clamp(38px,9.5vw,68px)}
+.preg p{font-size:20px;max-width:40ch}.lentes{display:flex;gap:12px;margin:4px 0 14px}.lentes button{flex:0 1 150px;min-height:76px;border:4px solid var(--ink);background:none;font-size:34px;font-weight:800;border-radius:50px}.lentes button:not(.on):hover{background:#e6ebe3}.lentes .on{background:var(--ink);color:var(--pap)}
+#res{min-height:3.1em;font-size:18px}
+@media(min-width:900px){.port{display:grid;grid-template-columns:1fr 1.08fr;min-height:640px}.port .duo{order:2;height:auto;min-height:640px}.preg{align-content:center;padding:40px 48px 60px max(20px,50vw - 590px)}.cart :nth-child(1){font-size:min(15.5vw,232px)}.cart :nth-child(2){font-size:min(8.2vw,124px)}.cart :nth-child(3){font-size:min(4.2vw,62px)}.cart :nth-child(4){font-size:min(2.1vw,30px)}}
+/* servicios: cada renglón más pequeño, como la cartilla */
+.sv{padding:clamp(56px,8vw,104px) 0;border-top:4px solid}
+.sv h2,.min h2{font-size:20px;letter-spacing:0;margin-bottom:26px}
+.sv ol{list-style:none;margin:0;padding:0}.sv li{display:grid;gap:6px 40px;padding:26px 0;border-top:2px solid #c9d2c6}
+.sv h3{font-size:var(--f)}.sv p{max-width:46ch}.sv .d{font-weight:700}
+.sv button{justify-self:start;min-height:48px;padding:0 22px;border:2px solid;border-radius:26px;background:none;font-weight:700}.sv button:hover{background:var(--ink);color:var(--pap)}
+@media(min-width:900px){.sv li{grid-template-columns:1.35fr 1fr auto;align-items:center}.sv li button{justify-self:end}}
+.min{background:var(--ink);color:var(--pap);padding:clamp(56px,8vw,96px) 0}.min h2{font-size:clamp(32px,6vw,52px);letter-spacing:-.025em}
+.lin{display:grid;gap:4px}.lin div{padding:20px 22px;color:var(--ink);background:var(--c)}.lin b{display:block;font-size:24px;line-height:1.2}
+@media(min-width:800px){.lin{grid-template-columns:10fr 20fr 10fr}.lin div{min-height:170px}}@media(max-width:799px){.lin div:nth-child(2){padding-block:44px}}
+/* cita */
+.cita{padding:clamp(56px,8vw,104px) 0}.cita .g{display:grid;gap:40px 70px}.cita h2{font-size:clamp(34px,7vw,60px);margin-bottom:34px}
+fieldset{border:0;margin:0 0 30px;padding:0}legend{padding:0;font-weight:800;font-size:20px;margin-bottom:12px}
+.op{display:grid;grid-template-columns:repeat(auto-fill,minmax(var(--m,124px),1fr));gap:8px}.op label{position:relative;display:grid;align-content:center;min-height:54px;padding:8px 14px;background:#e6ebe3;font-weight:700;line-height:1.25}.op small{font-weight:400;font-size:16px}
+.op input{position:absolute;inset:0;width:100%;height:100%;opacity:0;margin:0;cursor:pointer}.op label:hover{background:#d5ddd1}.op label:has(:checked){background:var(--verde)}.op label:has(:focus-visible){outline:4px solid var(--ink);outline-offset:2px}.op label:has(:disabled){background:none;color:#5b6862;text-decoration:line-through;font-weight:400;box-shadow:inset 0 0 0 2px #e6ebe3}
+.tq{border:4px solid;padding:26px 24px;align-self:start}.tq dl{margin:0 0 20px}.tq dt{font-size:16px}.tq dd{margin:0 0 12px;font-weight:800;font-size:23px;line-height:1.2}.tq dd::first-letter{text-transform:uppercase}
+.tq button{width:100%;min-height:58px;border:0;background:var(--ink);color:var(--pap);font-weight:800;font-size:19px}.tq button:disabled{background:#5b6862;cursor:default}.tq p{margin-top:16px}
+@media(min-width:900px){.cita .g{grid-template-columns:1fr 390px}.tq{position:sticky;top:24px}}
+.pie{border-top:4px solid;padding:34px 0 44px}.pie .w{display:flex;flex-wrap:wrap;gap:8px 50px}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head><body>
+<div class="jd"><div><p>Demo de JATC.DEV, negocio inventado</p><a href="https://jatc.dev/#demos">Volver</a><a href="https://jatc.dev/#cotizar-pagina">Cotizar una página así</a></div></div>
+<header class="cab w"><b>Letra Chica</b><a href="#cita">Pedir cita</a></header>
+<main>
+<div class="port"><div class="duo" aria-hidden="true"><div class="cart" id="cart"><span>LE</span><span>TRA</span><span>CHICA</span><span>OPTOMETRÍA</span></div></div>
+<div class="preg"><h1>¿Mejor con 1 o con 2?</h1>
+<p>Consultorio de optometría. Aquí la respuesta la das tú, sin afán y las veces que haga falta.</p>
+<div><div class="lentes" role="group" aria-label="Comparar lentes"><button type="button">1</button><button type="button">2</button></div><p id="res" aria-live="polite">Prueba un lente y mira la cartilla.</p></div></div></div>
+
+<section class="sv"><div class="w"><h2>Qué puedes venir a hacer</h2><ol id="sv"></ol></div></section>
+
+<section class="min"><div class="w"><h2>40 minutos, repartidos así</h2><div class="lin">
+<div style="--c:#fbfcf8"><b>10 minutos</b>Cuentas cómo usas los ojos: pantalla, lectura, manejo.</div><div style="--c:var(--rojo)"><b>20 minutos</b>Medición. Comparas lentes hasta que la letra se vea nítida.</div><div style="--c:var(--verde)"><b>10 minutos</b>Explicación en palabras corrientes, y la fórmula por escrito.</div></div></div></section>
+
+<section class="cita" id="cita"><div class="w"><h2>Pide tu cita</h2><div class="g"><div>
+<fieldset><legend>Motivo</legend><div class="op" id="fm" style="--m:210px"></div></fieldset>
+<fieldset><legend>Día</legend><div class="op" id="fd" style="--m:132px"></div></fieldset>
+<fieldset><legend>Hora</legend><div class="op" id="fh"></div></fieldset></div>
+<div class="tq"><dl id="tq"></dl><button type="button" id="ok" disabled>Solicitar esta cita</button><div id="fin" aria-live="polite"></div></div></div></div></section>
+</main>
+<footer class="pie"><div class="w"><b>Letra Chica</b><span>Carrera Ficticia 56-78, consultorio 203</span><span>300 000 0000</span><span>Consultorio, dirección y teléfono inventados.</span></div></footer>
+<section class="jf"><div><div><h2>Demo de JATC.DEV</h2><p>El negocio, sus precios y sus datos son inventados. Nada de lo que escribas o elijas aquí se envía ni se guarda.</p><a class="c" href="https://jatc.dev/#cotizar-pagina">Cotizar una página así</a></div></div></section>
+<script>
+{
+const $=i=>document.getElementById(i),S=[['Examen visual','Para saber cómo ves hoy de lejos y de cerca.','40 minutos, $70.000'],['Lentes de contacto','Medidas, prueba y práctica para ponerlos y quitarlos.','50 minutos, $95.000'],['Control infantil','Con dibujos en vez de letras, y con un adulto al lado.','40 minutos, $70.000'],['Ajuste de montura','Para las gafas que se resbalan o aprietan.','15 minutos, sin costo']];
+$('sv').innerHTML=S.map((s,i)=>`<li style="--f:${['clamp(42px,10vw,84px)','clamp(35px,7.6vw,60px)','clamp(29px,5.6vw,42px)','clamp(24px,4vw,29px)'][i]}"><h3>${s[0]}</h3><div><p>${s[1]}</p><p class="d">${s[2]}</p></div><button type="button" data-s="${i}" aria-label="Pedir cita: ${s[0]}">Pedir cita</button></li>`).join('');
+// La cartilla se aclara con cada comparación
+let b=9,k=0;const bl=[...document.querySelectorAll('.lentes button')];
+bl.forEach((x,i)=>x.addEventListener('click',()=>{bl.forEach(y=>y.classList.toggle('on',y===x));if(k>=4){k=0;b=9}k++;b=[0,5.5,3,1.2,0][k];$('cart').style.setProperty('--bl',b+'px');$('res').textContent=['','Un poco mejor. ¿Y ahora?','Vamos bien. ¿1 o 2?','Casi. Una más.','Nítido. Así se llega a la fórmula: comparando.'][k]}));
+const DI=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'],ME=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'],F=['1-1','5-1','7-20','8-7','12-8','12-25'],dias=[];
+for(let d=new Date(),i=0;dias.length<6&&i<20;i++){d=new Date(d.getFullYear(),d.getMonth(),d.getDate()+1);if(d.getDay()&&!F.includes(d.getMonth()+1+'-'+d.getDate()))dias.push(d)}
+const H=['8:00 a. m.','8:50 a. m.','9:40 a. m.','10:30 a. m.','2:00 p. m.','2:50 p. m.','3:40 p. m.','4:30 p. m.'],r={m:0,d:null,h:null};
+const ra=(n,v,t,o={})=>`<label><input type="radio" name="${n}" value="${v}"${o.c?' checked':''}${o.x?' disabled':''}><span>${t}</span></label>`;
+const horas=()=>{$('fh').innerHTML=H.map((h,i)=>ra('h',i,h.replace(/ /g,'\u00a0'),{x:r.d!==null&&((r.d*3+i*5)%7<2||dias[r.d].getDay()===6&&i>3),c:r.h===i})).join('')};
+const pinta=()=>{const d=r.d===null?null:dias[r.d];$('tq').innerHTML=`<dt>Motivo</dt><dd>${S[r.m][0]}</dd><dt>Día</dt><dd>${d?`${DI[d.getDay()]} ${d.getDate()} de ${ME[d.getMonth()]}`:'Por elegir'}</dd><dt>Hora</dt><dd>${r.h===null?'Por elegir':H[r.h]}</dd>`;$('ok').disabled=r.d===null||r.h===null;$('fin').innerHTML=''};
+const motivo=()=>{$('fm').innerHTML=S.map((s,i)=>ra('m',i,s[0],{c:i===r.m})).join('')};
+$('fd').innerHTML=dias.map((d,i)=>ra('d',i,`${DI[d.getDay()]}<br><small>${d.getDate()} de ${ME[d.getMonth()]}</small>`)).join('');motivo();horas();pinta();
+$('cita').addEventListener('change',e=>{const n=e.target.name;r[n]=+e.target.value;if(n==='d'){r.h=null;horas()}pinta()});
+$('sv').addEventListener('click',e=>{const x=e.target.closest('button');if(x){r.m=+x.dataset.s;motivo();pinta();$('cita').scrollIntoView()}});
+$('ok').addEventListener('click',()=>{$('fin').innerHTML='<p><b>Así quedaría la solicitud.</b> Esto es una demo: no se envió nada. La página real pediría también nombre, teléfono y permiso para usar esos datos.</p>'});
+}
+</script>
+</body>
+</html>
